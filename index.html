@@ -3,84 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Energi Pemain</title>
+    <title>game</title>
 
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;500;700&display=swap');
+
         body {
-            font-family: Arial, sans-serif;
-            background: #cfe9ff; /* baby blue */
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #cdeaff, #f0f7ff, #c5e0ff);
+            background-size: 300% 300%;
+            animation: bgflow 10s infinite alternate;
+            margin: 0;
             padding: 20px;
             text-align: center;
         }
 
+        @keyframes bgflow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
         h2 {
-            color: #1d5fa7;
+            color: #3b7bdc;
+            text-shadow: 0 2px 5px rgba(150,180,230,0.5);
+            font-size: 32px;
+            margin-bottom: 25px;
         }
 
         .wrapper {
             display: flex;
             justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
         .card {
-            background: white;
+            background: #ffffffcc;
+            backdrop-filter: blur(6px);
             padding: 18px;
-            width: 200px;
-            border-radius: 14px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            width: 240px;
+            border-radius: 20px;
+            border: 3px dashed #8ec5ff;
+            box-shadow: 0 10px 25px rgba(120,160,220,0.35);
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
         }
 
         .nama {
             font-size: 20px;
-            color: #1d5fa7;
-            margin-bottom: 10px;
+            font-weight: 700;
+            color: #3b7bdc;
         }
 
         .energi {
-            font-size: 28px;
-            margin-bottom: 15px;
+            font-size: 30px;
+            margin: 10px 0;
             font-weight: bold;
-            color: #333;
+            color: #1f5fbf;
+            text-shadow: 0 2px 4px rgba(120,160,220,0.3);
+        }
+
+        .senjataAktif {
+            color: #2e6ec9;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subjudul {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #4c8ce9;
         }
 
         button {
             width: 100%;
             padding: 10px;
-            background: #58b3ff;
             border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            color: white;
             margin-top: 8px;
+            background: #74baff;
+            color: white;
+            font-size: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(100,150,230,0.35);
+            transition: 0.2s ease;
         }
 
         button:hover {
-            background: #369eff;
+            background: #559ef0;
+            transform: scale(1.05);
         }
     </style>
 </head>
 <body>
 
-    <h2>Game Energi Pemain</h2>
+    <h2>game</h2>
 
     <div class="wrapper">
+
         <!-- PLAYER 1 -->
         <div class="card">
-            <div class="nama">Pemain 1: aa</div>
+            <div class="nama">pemain 1: mas rakha</div>
+
             <div class="energi" id="energi1">10</div>
-            <button onclick="makan1()">Makan +5</button>
-            <button onclick="attack1()">Attack P2 -3</button>
+
+            <div class="senjataAktif">senjata: <span id="senjata1">tangan kosong</span></div>
+
+            <div class="subjudul">ganti senjata</div>
+            <button onclick="senjata1_tangan()">tangan kosong</button>
+            <button onclick="senjata1_pedang()">pedang biru</button>
+            <button onclick="senjata1_pistol()">pistol air</button>
+
+            <div class="subjudul">makan</div>
+            <button onclick="makan1_roti()">🍞 roti +3</button>
+            <button onclick="makan1_nasi()">🍙 nasi +5</button>
+            <button onclick="makan1_daging()">🍖 daging +8</button>
+
+            <div class="subjudul">serang</div>
+            <button onclick="attack1()">💥 serang pemain 2</button>
         </div>
+
+
 
         <!-- PLAYER 2 -->
         <div class="card">
-            <div class="nama">Pemain 2: mas</div>
+            <div class="nama">pemain 2: mas kevin</div>
+
             <div class="energi" id="energi2">20</div>
-            <button onclick="makan2()">Makan +5</button>
-            <button onclick="attack2()">Attack P1 -3</button>
+
+            <div class="senjataAktif">senjata: <span id="senjata2">tangan kosong</span></div>
+
+            <div class="subjudul">ganti senjata</div>
+            <button onclick="senjata2_tangan()">tangan kosong</button>
+            <button onclick="senjata2_pedang()">pedang biru</button>
+            <button onclick="senjata2_pistol()">pistol air</button>
+
+            <div class="subjudul">makan</div>
+            <button onclick="makan2_roti()">🍞 roti +3</button>
+            <button onclick="makan2_nasi()">🍙 nasi +5</button>
+            <button onclick="makan2_daging()">🍖 daging +8</button>
+
+            <div class="subjudul">serang</div>
+            <button onclick="attack2()">💥 serang pemain 1</button>
         </div>
+
     </div>
 
     <script src="lanjutan1.js"></script>
